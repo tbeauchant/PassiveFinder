@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passive Component MPN Generator</title>
+    <meta name="description" content="Find the Manufacturer Part Number (MPN) for passive components (capacitors, resistors) easily.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Passive Component <span class="highlight">Generator</span></h1>
+            <p>Build the Manufacturer Part Number (MPN) from specifications</p>
+        </header>
+
+        <main class="card">
+            <div class="tabs">
+                <button class="tab-btn active" data-type="capacitor">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="10"></line><line x1="12" y1="14" x2="12" y2="22"></line><line x1="8" y1="10" x2="16" y2="10"></line><line x1="8" y1="14" x2="16" y2="14"></line></svg>
+                    Capacitor
+                </button>
+                <button class="tab-btn" data-type="resistor">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-5 4 10 4-10 4 10 2-5h2"></path></svg>
+                    Resistor
+                </button>
+            </div>
+
+            <form id="component-form">
+                <div class="form-group">
+                    <label for="manufacturer">Manufacturer</label>
+                    <div class="select-wrapper">
+                        <select id="manufacturer" name="manufacturer"></select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="size">Size (Imperial)</label>
+                    <div class="select-wrapper">
+                        <select id="size" name="size"></select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-2">
+                        <label for="value">Value</label>
+                        <input type="number" id="value" name="value" step="any" min="0" required placeholder="Ex: 100">
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="unit">Unit</label>
+                        <div class="select-wrapper">
+                            <select id="unit" name="unit"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="tolerance">Tolerance</label>
+                        <div class="select-wrapper">
+                            <select id="tolerance" name="tolerance"></select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group flex-1" id="voltage-group">
+                        <label for="voltage">Voltage</label>
+                        <div class="select-wrapper">
+                            <select id="voltage" name="voltage"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group flex-1" id="dielectric-group">
+                        <label for="dielectric">Dielectric</label>
+                        <div class="select-wrapper">
+                            <select id="dielectric" name="dielectric"></select>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="result-container">
+                <div class="result-label">Manufacturer Part Number (MPN)</div>
+                <div class="result-box">
+                    <span id="result-mpn">Select specifications...</span>
+                    <button id="copy-btn" title="Copy" aria-label="Copy MPN">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    </button>
+                </div>
+                <div id="stock-info" class="stock-info hidden">
+                    <div class="distributor-grid">
+                        <div class="distributor-card">
+                            <div class="dist-name">JLCPCB</div>
+                            <div class="dist-val" id="jlc-stock">--</div>
+                        </div>
+                        <div class="distributor-card">
+                            <div class="dist-name">DigiKey</div>
+                            <a href="#" id="digikey-link" target="_blank" class="dist-action">Check ↗</a>
+                        </div>
+                        <div class="distributor-card">
+                            <div class="dist-name">Mouser</div>
+                            <a href="#" id="mouser-link" target="_blank" class="dist-action">Check ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="toast" id="toast">Copied!</div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>This tool generates standard part numbers for SMD components (standard tape). Always verify with the manufacturer's datasheet.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
